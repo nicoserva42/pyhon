@@ -1,0 +1,16 @@
+#!/bin/sh
+# Point d'entrée de l'AppImage : lance l'application avec le Python embarqué.
+HERE="$(dirname "$(readlink -f "$0")")"
+export APPDIR="$HERE"
+
+# Bibliothèques embarquées (xcb...). On mémorise la valeur d'origine : l'application la
+# restaure pour les programmes qu'elle lance (xdg-open, kate, konsole...).
+export QDIR_ORIG_LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}"
+export LD_LIBRARY_PATH="$HERE/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+# Python isolé du système : ni site-packages utilisateur, ni .pyc écrits dans l'image (lecture seule)
+export PYTHONNOUSERSITE=1
+export PYTHONDONTWRITEBYTECODE=1
+unset PYTHONPATH PYTHONHOME
+
+exec "$HERE/usr/python/bin/python3" "$HERE/usr/share/qdir-linux/qdir_linux.py" "$@"

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=QDir-Linux
+GenericName=File Manager
+GenericName[fr]=Gestionnaire de fichiers
+Comment=Four-pane tabbed file manager inspired by Q-Dir
+Comment[fr]=Gestionnaire de fichiers à quatre zones et onglets, façon Q-Dir
+Exec=qdir-linux
+Icon=qdir-linux
+Terminal=false
+Categories=System;FileTools;FileManager;Utility;
+Keywords=files;explorer;manager;qdir;dolphin;fichiers;explorateur;
